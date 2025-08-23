@@ -1,7 +1,17 @@
 import { Mail, Phone, MapPin, ExternalLink, Github, Linkedin } from 'lucide-react';
 import './App.css';
+import { useState } from 'react';
 
 function App() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
   return (
     <div className="min-h-screen bg-gray-50 overflow-x-hidden">
       {/* Navigation */}
@@ -9,21 +19,69 @@ function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
           <div className="flex justify-between items-center">
             <h1 className="text-lg sm:text-xl font-bold text-gray-900">Krishna Patel</h1>
-            <div className="hidden sm:flex space-x-4 md:space-x-8">
-              <a href="#about" className="text-sm md:text-base text-gray-700 hover:text-blue-600 transition-colors">About</a>
-              <a href="#skills" className="text-sm md:text-base text-gray-700 hover:text-blue-600 transition-colors">Skills</a>
-              <a href="#experience" className="text-sm md:text-base text-gray-700 hover:text-blue-600 transition-colors">Experience</a>
-              <a href="#projects" className="text-sm md:text-base text-gray-700 hover:text-blue-600 transition-colors">Projects</a>
-              <a href="#contact" className="text-sm md:text-base text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+            
+            {/* Desktop Menu */}
+            <div className="hidden md:flex space-x-8">
+              <a href="#about" className="text-base text-gray-700 hover:text-blue-600 transition-colors">About</a>
+              <a href="#skills" className="text-base text-gray-700 hover:text-blue-600 transition-colors">Skills</a>
+              <a href="#experience" className="text-base text-gray-700 hover:text-blue-600 transition-colors">Experience</a>
+              <a href="#projects" className="text-base text-gray-700 hover:text-blue-600 transition-colors">Projects</a>
+              <a href="#contact" className="text-base text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
             </div>
+            
             {/* Mobile menu button */}
-            <button className="sm:hidden p-2">
-              <div className="w-6 h-6 flex flex-col justify-center items-center">
-                <span className="w-4 h-0.5 bg-gray-700 mb-1"></span>
-                <span className="w-4 h-0.5 bg-gray-700 mb-1"></span>
-                <span className="w-4 h-0.5 bg-gray-700"></span>
+            <button 
+              className="md:hidden p-2 rounded-md hover:bg-gray-100 transition-colors"
+              onClick={toggleMobileMenu}
+              aria-label="Toggle mobile menu"
+            >
+              <div className="w-6 h-6 flex flex-col justify-center items-center space-y-1">
+                <span className={`w-5 h-0.5 bg-gray-700 transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
+                <span className={`w-5 h-0.5 bg-gray-700 transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
+                <span className={`w-5 h-0.5 bg-gray-700 transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
               </div>
             </button>
+          </div>
+          
+          {/* Mobile Menu */}
+          <div className={`md:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
+            <div className="py-4 space-y-3 border-t border-gray-200 mt-4">
+              <a 
+                href="#about" 
+                className="block text-base text-gray-700 hover:text-blue-600 transition-colors py-2"
+                onClick={closeMobileMenu}
+              >
+                About
+              </a>
+              <a 
+                href="#skills" 
+                className="block text-base text-gray-700 hover:text-blue-600 transition-colors py-2"
+                onClick={closeMobileMenu}
+              >
+                Skills
+              </a>
+              <a 
+                href="#experience" 
+                className="block text-base text-gray-700 hover:text-blue-600 transition-colors py-2"
+                onClick={closeMobileMenu}
+              >
+                Experience
+              </a>
+              <a 
+                href="#projects" 
+                className="block text-base text-gray-700 hover:text-blue-600 transition-colors py-2"
+                onClick={closeMobileMenu}
+              >
+                Projects
+              </a>
+              <a 
+                href="#contact" 
+                className="block text-base text-gray-700 hover:text-blue-600 transition-colors py-2"
+                onClick={closeMobileMenu}
+              >
+                Contact
+              </a>
+            </div>
           </div>
         </div>
       </nav>
